@@ -3,9 +3,14 @@
 <h1 align="center">AudioFocus</h1>
 
 <p align="center"><strong>Hear what you’re looking at.</strong><br>
-A Windows tray app for two or three monitors and an ordinary webcam.</p>
+AudioFocus uses your webcam to fade or pause audio as you look between monitors.</p>
 
-<p align="center"><a href="docs/AudioFocus-demo.mp4">Watch the 20-second demo with sound</a> · <a href="#get-started">Get started</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/DEVELOPMENT.md">Build from source</a></p>
+<h2 align="center"><a href="https://github.com/jaylangeID/AudioFocus/releases/download/v0.1.0-beta.1/AudioFocus-0.1.0-beta.1-win-x64.msi">↓ Download AudioFocus for Windows</a></h2>
+
+<p align="center">Windows 10 or 11 (x64) · 141 MB installer (.msi) · Unsigned beta<br>
+Double-click the downloaded file, then open <strong>AudioFocus</strong> from the Start menu.</p>
+
+<p align="center"><a href="docs/AudioFocus-demo.mp4">Watch the 20-second demo</a> · <a href="#get-started">Get started</a> · <a href="https://github.com/jaylangeID/AudioFocus/releases/tag/v0.1.0-beta.1">Release notes</a> · <a href="PRIVACY.md">Privacy</a></p>
 
 Play a game on your centre screen and keep a video on the left. Look left and the game fades to a level you choose. Look back and the video pauses. Turn away to talk to someone and both can go quiet.
 
@@ -17,8 +22,8 @@ AudioFocus estimates which monitor you’re facing from head movement and eye po
 
 **Windows x64 beta** · Windows 10 build 19041 or newer, or Windows 11 · [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) · two or three displays side by side.
 
-1. From this repository’s **Releases**, choose the **Windows x64 MSI** to install for your user account. For a portable copy, download the **win-x64 ZIP**, extract the entire folder and open `AudioFocus.exe`. Both packages include the tracking model, Node.js and .NET. The GitHub source archives are for developers.
-2. Play something on each screen. Open AudioFocus and press **Start**. Allow camera access when prompted.
+1. [Download the Windows installer](https://github.com/jaylangeID/AudioFocus/releases/download/v0.1.0-beta.1/AudioFocus-0.1.0-beta.1-win-x64.msi) and double-click it. Open **AudioFocus** from the Start menu. This beta is unsigned, so Windows may show an unknown publisher warning.
+2. Play something on each screen. In AudioFocus, press **Start** and allow camera access when prompted.
 3. Look naturally at each dot and press **Space**. Each screen has three targets. **Esc** cancels without replacing an existing calibration.
 4. In **Audio mixer**, check each app’s screen. Select **Auto** to follow its window or choose a fixed screen. Then pick what happens when you look away.
 
@@ -31,7 +36,9 @@ AudioFocus estimates which monitor you’re facing from head movement and eye po
 
 **Close or minimise** to keep working in the tray. Double-click the tray icon to reopen. **Stop & restore** stops the camera and releases audio control. Right-click the tray icon and choose **Quit AudioFocus** to exit. Quit before updating or moving a portable copy.
 
-The beta packages are unsigned. Check the download source and compare the file’s SHA-256 with `SHA256SUMS.txt` in the same release. Read the [third-party notices](THIRD-PARTY-NOTICES.md) for the terms that apply to bundled components.
+**Prefer a portable copy?** [Download the portable ZIP](https://github.com/jaylangeID/AudioFocus/releases/download/v0.1.0-beta.1/AudioFocus-0.1.0-beta.1-win-x64.zip), extract the whole folder and open `AudioFocus.exe`. Both downloads include the tracking model, Node.js and .NET.
+
+Both packages are unsigned. Check the download source and compare the file’s SHA-256 with the [published checksums](https://github.com/jaylangeID/AudioFocus/releases/download/v0.1.0-beta.1/SHA256SUMS.txt). See the [third-party notices](THIRD-PARTY-NOTICES.md) for the terms that apply to bundled components.
 
 ## Two Edge windows
 
@@ -71,3 +78,5 @@ I built AudioFocus because I got tired of reaching for the volume slider every t
 ## Licence
 
 © 2026 AudioFocus contributors. Original code is released under the [MIT licence](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the model, runtimes and Windows components.
+
+[Build from source](docs/DEVELOPMENT.md)
