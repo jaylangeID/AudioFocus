@@ -5,6 +5,7 @@ using System.Text.Json;
 internal sealed class DesktopWindow : Form
 {
     private const string AppTitle = "AudioFocus Desktop";
+    private const string SupportUrl = "https://buymeacoffee.com/jaylange";
     private readonly WebView2 web = new() { Dock = DockStyle.Fill };
     private readonly Label startup = new() {
         Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter,
@@ -96,7 +97,22 @@ internal sealed class DesktopWindow : Form
             core.Settings.AreHostObjectsAllowed = false;
             core.Settings.IsWebMessageEnabled = true;
             core.NavigationStarting += (_, e) => e.Cancel = e.Uri != LocalServer.Home;
-            core.NewWindowRequested += (_, e) => e.Handled = true;
+            core.NewWindowRequested += (_, e) =>
+            {
+                // Keep the controller local. Only a user gesture on its support link may leave the app.
+                e.Handled = true;
+                if (quitting || !e.IsUserInitiated || core.Source != LocalServer.Home || e.Uri != SupportUrl) return;
+                try
+                {
+                    using var browser = System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo(SupportUrl) { UseShellExecute = true });
+                }
+                catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+                {
+                    MessageBox.Show(this, $"Could not open your browser. Visit {SupportUrl} to support AudioFocus.",
+                        AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            };
             core.PermissionRequested += (_, e) =>
             {
                 if (e.Uri != LocalServer.Home || e.PermissionKind != CoreWebView2PermissionKind.Camera)

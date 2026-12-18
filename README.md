@@ -64,6 +64,10 @@ AudioFocus controls apps on the default Windows multimedia output. Some apps sha
 
 If a setup behaves differently, open a GitHub issue with the app version, display layout, scaling and steps to reproduce. Leave out camera images, private titles, URLs and account details.
 
+## Support AudioFocus
+
+I built AudioFocus because I got tired of reaching for the volume slider every time I looked at another screen. If it’s made your setup a little easier too, you can [buy me a coffee ☕](https://buymeacoffee.com/jaylange).
+
 ## Licence
 
 © 2026 AudioFocus contributors. Original code is released under the [MIT licence](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the model, runtimes and Windows components.

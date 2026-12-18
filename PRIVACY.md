@@ -20,6 +20,10 @@ The Node.js server listens on this PC's loopback address at port 48327. It sends
 
 Click the extension again on that tab to disconnect it. Stopping the desktop app releases volume control, but a connected tab can keep checking for the local helper. Remove the extension in Edge to disable it entirely.
 
+## Optional support link
+
+Choosing **Buy me a coffee** opens [Buy Me a Coffee](https://buymeacoffee.com/jaylange) in your browser. AudioFocus sends no camera frames, calibration data or app details with the link. The site handles any information you enter there.
+
 ## Removing data
 
 Quit AudioFocus, then remove the desktop profile folder above if you want to erase local settings and camera calibration. Uninstalling the app may leave that folder in place. If you ran the development browser version, clear its local site data separately. Remove the optional extension in the Edge profile where you installed it.

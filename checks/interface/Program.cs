@@ -64,6 +64,8 @@ internal static class InterfaceCheck
                     Console.WriteLine("PASS " + name + " " + await core.ExecuteScriptAsync("[innerWidth, document.documentElement.scrollWidth]"));
                 }
                 await Check("document.getElementById('power')?.disabled === false");
+                await Check("document.querySelector('footer a')?.href === 'https://buymeacoffee.com/jaylange'");
+                await Check("document.querySelector('footer a').matches('[target=_blank][rel~=noopener][rel~=noreferrer]')");
                 await Screenshot("first");
                 await core.ExecuteScriptAsync("reset.click()");
                 await Check("window.latestTrack?.readyState === 'ended' && message.textContent.includes('cancelled')");
