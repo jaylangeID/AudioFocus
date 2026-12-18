@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1.0-beta.1</Version>
+    <Company>AudioFocus contributors</Company>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../mixer/Playback.cs" Link="Playback.cs" />
+    <Compile Include="../../mixer/EdgePlayback.cs" Link="EdgePlayback.cs" />
+    <Compile Include="../../mixer/WindowPlacement.cs" Link="WindowPlacement.cs" />
+  </ItemGroup>
+</Project>

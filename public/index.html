@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioFocus</title>
+<link rel="icon" href="/AudioFocus.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cameraIcon" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+  <symbol id="targetIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
+  <symbol id="levelsIcon" viewBox="0 0 24 24"><path d="M4 4v9m0 4v3M12 4v3m0 4v9m8-16v9m0 4v3M1 15h6M9 9h6m2 6h6"/></symbol>
+  <symbol id="awayIcon" viewBox="0 0 24 24"><rect x="2" y="4" rx="2" width="17" height="13"/><path d="M10 17v3m-4 0h8m0-10h8m-3-3 3 3-3 3"/></symbol>
+  <symbol id="lockIcon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<header><div class="bar">
+  <strong class="brand"><img src="/AudioFocus.ico" alt="" width="37" height="37">AudioFocus</strong>
+  <span class="beta">Beta</span>
+  <div class="system"><span id="cameraState"><svg aria-hidden="true"><use href="#cameraIcon"/></svg><span>Camera off</span></span><span id="soundState">Audio control off</span></div>
+  <button id="power" disabled title="Start the camera and automatic audio control">Start</button>
+</div></header>
+<main>
+  <section aria-labelledby="focusHeading">
+    <div class="row focusHead"><h1 id="focusHeading">Screen focus</h1>
+      <select id="count" aria-label="Monitor layout"><option value="2">2 screens</option><option value="3">3 screens</option></select>
+      <button class="secondary" id="reset" disabled><svg aria-hidden="true"><use href="#targetIcon"/></svg><span>Reset calibration</span></button>
+    </div>
+    <div class="panel focusPanel">
+      <div id="screens"></div>
+      <div class="status"><span id="label">Ready</span><span id="message" role="status">Press Start to follow your screen focus.</span><span id="score"></span></div>
+      <progress id="progress" max="1" value="0" aria-label="Switch progress"></progress>
+    </div>
+    <p class="welcome" id="welcome" hidden>On first use, allow camera access and look at each dot. Press <kbd>Space</kbd> at each stop. Three dots per screen.</p>
+  </section>
+  <div class="panel controls">
+    <nav aria-label="AudioFocus settings">
+      <button aria-pressed="true" aria-controls="mixerPanel"><svg aria-hidden="true"><use href="#levelsIcon"/></svg>Audio mixer</button>
+      <button aria-pressed="false" aria-controls="cameraPanel"><svg aria-hidden="true"><use href="#cameraIcon"/></svg>Camera &amp; tracking</button>
+      <button aria-pressed="false" aria-controls="awayPanel"><svg aria-hidden="true"><use href="#awayIcon"/></svg>No screen</button>
+    </nav>
+    <section id="mixerPanel" aria-label="Audio mixer">
+      <div class="mixBar">
+        <div id="mixInfo" role="status">Choose which apps to control. Auto follows a window when you move it.</div>
+        <select id="mode" aria-label="Audio focus mode"></select>
+        <button id="enable" class="secondary" disabled hidden>Test audio</button>
+      </div>
+      <div class="source headings" aria-hidden="true"><span>Application</span><span>Screen</span><span>When away</span><span>Background</span><span></span><span>Ignore</span></div>
+      <div id="sources"></div>
+      <div id="unavailable" role="status">Connecting to Windows audio…</div>
+      <aside id="edgeHelp" hidden aria-labelledby="edgeTitle">
+        <strong id="edgeTitle" role="status"></strong>
+        <p>On the video tab, select <b>Extensions → AudioFocus Tab Volume</b> once. A second click disconnects it. After a page reload you may need to reconnect.</p>
+        <details id="edgeSetup">
+          <summary>Missing from Extensions? Set it up once</summary>
+          <ol>
+            <li>In the same Edge profile, open <code>edge://extensions/</code> and turn on <b>Developer mode</b>.</li>
+            <li>Click <b>Load unpacked</b> and select the <b>edge-extension</b> folder inside AudioFocus.<code id="edgeFolder" hidden></code></li>
+            <li>Return to the video tab and choose <b>Extensions → AudioFocus Tab Volume</b>. Look for <b>Tab volume connected</b> in AudioFocus.</li>
+          </ol>
+        </details>
+      </aside>
+      <div class="fadeControl"><label for="fade">Fade duration</label><input type="range" min="100" max="5000" step="100" id="fade"><output for="fade" id="fadeTime"></output></div>
+      <details class="help"><summary>How do Fade, Pause and Ignore work?</summary>
+        <p><b>Fade</b> lowers audio to the background percentage of your usual volume. Edge windows that share a Windows slider need the optional AudioFocus Tab Volume extension for independent fades.</p>
+        <p><b>Pause</b> uses Windows playback controls. AudioFocus resumes only players it paused. Unsupported players with a dedicated Windows volume control fade instead.</p>
+        <p><b>Ignore</b> leaves the app alone, even when you look away. To check your settings without a camera, choose a test screen above and press Test audio.</p>
+      </details>
+    </section>
+    <section id="cameraPanel" hidden aria-label="Camera and tracking">
+      <div class="grid">
+        <div>
+          <h2>Camera preview</h2>
+          <div class="preview"><video id="video" aria-label="Mirrored camera preview" muted playsinline></video><span id="placeholder">Camera off</span></div>
+          <div class="actions"><button id="start">Start camera</button><button class="secondary" id="dot" hidden>Show target dot</button><button class="secondary" id="cal" disabled>Calibrate</button><button id="edges" class="secondary" hidden>Check inner edges</button></div>
+          <p id="result" role="status"></p><p id="signal"></p><p id="hint">Look at each screen and press Space. Only measurements are saved.</p>
+        </div>
+        <div>
+          <h2>Switch behaviour</h2>
+          <label>Attention delay <output id="seconds" for="delay"></output><input type="range" min="300" max="3000" step="100" value="400" id="delay"></label>
+          <label>Direction tolerance <output id="degrees" for="margin"></output><input type="range" min="1" max="8" value="3" id="margin"></label>
+          <p>Increase the delay to ignore brief glances. Near screen edges, AudioFocus waits at least 0.55 seconds before switching.</p>
+          <label class="check"><input id="rememberTurn" type="checkbox" checked>Remember turns when my face disappears</label>
+          <label id="rightLimitRow">Right of Centre <output id="rightText" for="rightLimit"></output><input id="rightLimit" type="range" min="10" max="50" value="24"></label>
+          <p id="turnHelp"></p>
+        </div>
+      </div>
+    </section>
+    <section id="awayPanel" hidden aria-labelledby="awayTitle">
+      <h2 id="awayTitle">When you look away from every screen</h2>
+      <p>Choose what happens when you turn away to talk to someone or leave your desk.</p>
+      <select id="awayMode" aria-label="No screen volume">
+        <option value="minimum">Lower all to a set level</option>
+        <option value="floors">Use each app’s background level</option>
+        <option value="normal">Restore normal volumes</option>
+        <option value="mute">Mute all</option>
+        <option value="centre">Assume Centre</option>
+      </select>
+      <label id="minimumRow">No screen level <output id="minimumText" for="awayLevel"></output><input id="awayLevel" type="range" min="0" max="100" value="10"></label>
+      <p id="awayHelp">Ignored apps keep their normal volume. Players set to Pause stop until you return unless you choose normal volumes or their screen is assumed.</p>
+    </section>
+  </div>
+  <footer><span><svg aria-hidden="true"><use href="#lockIcon"/></svg>Camera processed on this PC</span><span id="trayHint">Close this tab to release the camera.</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

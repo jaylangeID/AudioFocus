@@ -1,0 +1,16 @@
+node_modules/
+*.log
+mixer/bin/
+mixer/obj/
+desktop/bin/
+desktop/obj/
+desktop/initial-settings.json
+/dist/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.key
+**/status.json

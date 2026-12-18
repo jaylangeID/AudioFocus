@@ -1,0 +1,32 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AudioFocus" Manufacturer="AudioFocus contributors"
+           Version="$(ProductVersion)" UpgradeCode="98D851F0-D161-4A33-9C0A-D97E605F17F2"
+           Scope="perUser" InstallerVersion="500">
+    <!-- MSI compares only the three numeric fields. A later prerelease with
+         the same numbers replaces the installed beta in this user's profile. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of AudioFocus is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="mszip" />
+    <Icon Id="AudioFocus.ico" SourceFile="$(Payload)\desktop\AudioFocus.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AudioFocus.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Feature Id="AudioFocus" Title="AudioFocus" Level="1" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="Programs" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="AudioFocus">
+          <?include Payload.wxi ?>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenu" Feature="AudioFocus" Guid="*">
+        <RemoveFolder Id="EmptyProgramsFolder" Directory="Programs" On="uninstall" />
+        <Shortcut Id="Launch" Name="AudioFocus" WorkingDirectory="INSTALLFOLDER"
+                  Target="[INSTALLFOLDER]AudioFocus.exe" Icon="AudioFocus.ico"
+                  Description="Control audio as you look between screens" />
+        <RegistryValue Root="HKCU" Key="Software\AudioFocus\Installer" Name="StartMenu"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+  </Package>
+</Wix>

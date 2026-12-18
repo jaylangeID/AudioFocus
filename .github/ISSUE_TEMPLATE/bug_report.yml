@@ -1,0 +1,36 @@
+name: Report a problem
+description: Tell us what happened with tracking, sound or setup.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: >
+        This report will be public. Please remove media titles, account names,
+        private URLs, camera images and personal file paths.
+  - type: input
+    id: version
+    attributes:
+      label: AudioFocus version and installation method
+      placeholder: 0.1.0-beta.1, portable ZIP
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Include Windows version, screen layout and scaling, apps and audio output. For Edge, mention the extension badge.
+      placeholder: Windows 11, Left at 100%, Centre at 125%, Edge and a game on headphones
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Which screen did you look at? What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What have you tried?
+      description: Did Test Left or Test Centre work? Did Stop & restore return audio to normal?

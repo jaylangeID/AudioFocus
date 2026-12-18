@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "AudioFocus Tab Volume",
+  "version": "1.0.0",
+  "description": "Click to let your local AudioFocus app fade the media on this tab. Click again to disconnect.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlYTEJJpxT7ZxkHKzCPBh+N42KpKYFRVb34kW9X4wajxlQQDArLoqWQaJL1YG89kCi8XbP+RdTQy48mx6tCYVOxAwbzoZNmr5xswvpkIG81dxX5na0TRFye42kSdOLTirGxVFeZ+376VVevStlBhoNR1UVBvbJ6yRY8EeHykxeNZEqATSARwUcwoJMyHFFXxBDgZ4KP0tKniaJM14ZGN1pPTw06yyQ9zSBCQKFyg4JPqK9A2bC3RzC3ajUEPVt0awQ4CMPSeHcRRoN+7WmoWGUCr2i5jW4GQnGpKji0WBJPKTxo/rz1TN+olG2IWQMp4VQdR1c8rhFciyRnlGY8mH8wIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "AudioFocus · Connect this tab",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "128": "icon128.png"
+  }
+}

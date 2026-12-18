@@ -1,0 +1,69 @@
+<p align="center"><img src="edge-extension/icon128.png" width="80" height="80" alt=""></p>
+
+<h1 align="center">AudioFocus</h1>
+
+<p align="center"><strong>Hear what you’re looking at.</strong><br>
+A Windows tray app for two or three monitors and an ordinary webcam.</p>
+
+<p align="center"><a href="docs/AudioFocus-demo.mp4">Watch the 20-second demo with sound</a> · <a href="#get-started">Get started</a> · <a href="PRIVACY.md">Privacy</a> · <a href="docs/DEVELOPMENT.md">Build from source</a></p>
+
+Play a game on your centre screen and keep a video on the left. Look left and the game fades to a level you choose. Look back and the video pauses. Turn away to talk to someone and both can go quiet.
+
+AudioFocus estimates which monitor you’re facing from head movement and eye position. **Camera frames stay on your PC.** It never asks for microphone access. The demo uses simulated screens and original audio.
+
+![AudioFocus with Centre in focus, one Edge window set to fade, another set to pause and Teams ignored. The screenshot uses sample apps.](docs/audiofocus.png)
+
+## Get started
+
+**Windows x64 beta** · Windows 10 build 19041 or newer, or Windows 11 · [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) · two or three displays side by side.
+
+1. From this repository’s **Releases**, choose the **Windows x64 MSI** to install for your user account. For a portable copy, download the **win-x64 ZIP**, extract the entire folder and open `AudioFocus.exe`. Both packages include the tracking model, Node.js and .NET. The GitHub source archives are for developers.
+2. Play something on each screen. Open AudioFocus and press **Start**. Allow camera access when prompted.
+3. Look naturally at each dot and press **Space**. Each screen has three targets. **Esc** cancels without replacing an existing calibration.
+4. In **Audio mixer**, check each app’s screen. Select **Auto** to follow its window or choose a fixed screen. Then pick what happens when you look away.
+
+| Setting | What happens |
+| --- | --- |
+| **Fade** | The app keeps playing at your chosen percentage of its original level. Set the transition time with **Fade duration**. |
+| **Pause** | A supported player pauses. AudioFocus resumes only media it paused. |
+| **Ignore** | The app keeps its usual behaviour, including when you look away from all screens. |
+| **No screen** | Lower all controlled apps to one level, use individual levels, mute, restore normal volume or assume Centre. |
+
+**Close or minimise** to keep working in the tray. Double-click the tray icon to reopen. **Stop & restore** stops the camera and releases audio control. Right-click the tray icon and choose **Quit AudioFocus** to exit. Quit before updating or moving a portable copy.
+
+The beta packages are unsigned. Check the download source and compare the file’s SHA-256 with `SHA256SUMS.txt` in the same release. Read the [third-party notices](THIRD-PARTY-NOTICES.md) for the terms that apply to bundled components.
+
+## Two Edge windows
+
+Windows can give multiple Edge windows a shared volume slider. **Pause** can still work through Windows media controls. For separate volume fades, use the included, optional **AudioFocus Tab Volume** extension.
+
+1. Put one visible Edge window on each screen. Choose **Fade** for the window you want to lower.
+2. In that Edge profile, open `edge://extensions/`, enable **Developer mode**, then choose **Load unpacked**. Select the **edge-extension** folder inside AudioFocus. The in-app **Missing from Extensions?** instructions show its location. The installer puts it in `%LOCALAPPDATA%\Programs\AudioFocus\edge-extension`.
+3. Return to the video tab and choose **Extensions → AudioFocus Tab Volume** once. Check for **Tab volume connected** in AudioFocus. Leave tabs set to Pause alone.
+
+Click again to disconnect. Reloading the page may require reconnecting. Use one connected media tab per screen. If your organisation disables developer mode, use **Pause** or leave that window off.
+
+| Badge | What to check |
+| --- | --- |
+| ON | AudioFocus found a player and matched the window. |
+| 0 | Start playback. Some sites use inaccessible embedded players or restrict volume changes. |
+| ? | Keep one visible Edge window per display. Differences in display scaling can prevent a match. |
+| … | Start AudioFocus and check the connection. |
+| ! | Edge could not grant access to this page. Try a regular video page. |
+
+## Make it feel natural
+
+- **Switching too quickly?** Increase **Attention delay** in **Camera & tracking**. There is extra protection against repeated switching at screen edges.
+- **Losing tracking on a wide turn?** Try **Remember turns when my face disappears**. This can also hold the last direction if you walk away mid-turn. With two screens, adjust **Right of Centre** for conversations off to your right.
+- **New camera or moved monitors?** Quit and reopen the app, then use **Recalibrate**. Good lighting and a fixed camera help. Head direction is the fallback when eye measurements are unclear.
+- **Want to check the mix without a camera?** Choose **Test Left** or **Test Centre** in the mixer and press **Test audio**. Use **Stop & restore** when done.
+
+## Beta limitations
+
+AudioFocus controls apps on the default Windows multimedia output. Some apps share an audio session or expose no playback controls. Where possible, an unsupported Pause falls back to a fade on a dedicated session. Shared Edge volume stays untouched. Live streams can fall behind after a pause. Manual volume changes take priority. A helper watchdog releases control after three seconds without commands. Forcibly terminating the helper can prevent restoration.
+
+If a setup behaves differently, open a GitHub issue with the app version, display layout, scaling and steps to reproduce. Leave out camera images, private titles, URLs and account details.
+
+## Licence
+
+© 2026 AudioFocus contributors. Original code is released under the [MIT licence](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for the model, runtimes and Windows components.
